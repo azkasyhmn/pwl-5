@@ -2,6 +2,9 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BookshelfController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\BookController;
 
 Route::get('/', function () {
     return view('layout');
@@ -19,3 +22,7 @@ Route::get('/dashboard', function () {
     $user = User::first();
     return view('dashboard', compact('user'));
 });
+
+Route::resource('bookshelfs', BookshelfController::class);
+Route::resource('categories', CategoryController::class);
+Route::resource('books', BookController::class);
