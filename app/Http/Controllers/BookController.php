@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Bookshelf;
 use App\Models\Category;
 use App\Models\Book;
+use App\Exports\BukuExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class BookController extends Controller
 {
@@ -118,5 +121,17 @@ class BookController extends Controller
     $book->delete();
 
     return redirect()->route('books.index')->with('success', 'Buku telah dihapus dari katalog!');
+    }
+
+    public function exportExcel() {
+        return Excel::download(new BukuExport, 'laporan-buku.xlsx');
+    }
+
+    public function exportPdf() {
+        $data = Book::all();
+
+        $pdf = Pdf::loadView('/books/pdf', compact('data')); 
+
+        return $pdf->download('laporan-buku.pdf');
     }
 }

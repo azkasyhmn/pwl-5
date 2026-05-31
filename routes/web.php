@@ -26,3 +26,5 @@ Route::get('/dashboard', function () {
 Route::resource('bookshelfs', BookshelfController::class);
 Route::resource('categories', CategoryController::class);
 Route::resource('books', BookController::class);
+Route::get('/books/export-excel', [BookController::class, 'exportExcel'])->name('books.export-excel');
+Route::get('/books/export-pdf', [BookController::class, 'exportPdf'])->name('books.export-pdf');

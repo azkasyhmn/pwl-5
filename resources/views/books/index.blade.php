@@ -4,6 +4,8 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2>Katalog Buku Perpustakaan</h2>
     <a href="{{ route('books.create') }}" class="btn btn-primary">Tambah Buku Baru</a>
+    <a href="{{ route('books.export-excel') }}" target="_blank" class="btn btn-primary">Export ke Excel</a>
+    <a href="{{ route('books.export-pdf') }}" target="_blank" class="btn btn-primary">Export ke PDF</a>
 </div>
 
 <div class="card shadow-sm">
