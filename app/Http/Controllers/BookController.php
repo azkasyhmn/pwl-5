@@ -10,6 +10,7 @@ use App\Models\Book;
 use App\Exports\BukuExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Imports\BukuImport;
 
 class BookController extends Controller
 {
@@ -134,4 +135,15 @@ class BookController extends Controller
 
         return $pdf->download('laporan-buku.pdf');
     }
+
+    public function importExcel(Request $request) 
+{
+    $request->validate([
+        'file' => 'required|mimes:xlsx,xls,csv'
+    ]);
+
+    Excel::import(new BukuImport, $request->file('file'));
+
+    return back()->with('success', 'Data berhasil diimport!');
+}
 }

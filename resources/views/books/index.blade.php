@@ -6,6 +6,11 @@
     <a href="{{ route('books.create') }}" class="btn btn-primary">Tambah Buku Baru</a>
     <a href="{{ route('books.export-excel') }}" target="_blank" class="btn btn-primary">Export ke Excel</a>
     <a href="{{ route('books.export-pdf') }}" target="_blank" class="btn btn-primary">Export ke PDF</a>
+    <form action="{{ route('books.import') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        <input type="file" name="file" class="form-control" required>
+        <button type="submit" class="btn btn-primary">Import Excel</button>
+    </form>
 </div>
 
 <div class="card shadow-sm">

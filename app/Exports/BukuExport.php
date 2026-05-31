@@ -21,12 +21,12 @@ class BukuExport implements FromCollection, WithHeadings, ShouldAutoSize
     public function headings(): array
     {
         return [
-            'Judul',
-            'Penulis',
-            'Tahun Terbit',
-            'Penerbit',
-            'Kota',
-            'Sampul',
+            'title',
+            'author',
+            'year',
+            'publisher',
+            'city',
+            'cover',
         ];
     }
 }

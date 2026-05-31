@@ -28,3 +28,4 @@ Route::resource('categories', CategoryController::class);
 Route::resource('books', BookController::class);
 Route::get('/books/export-excel', [BookController::class, 'exportExcel'])->name('books.export-excel');
 Route::get('/books/export-pdf', [BookController::class, 'exportPdf'])->name('books.export-pdf');
+Route::post('/books/import', [BookController::class, 'importExcel'])->name('books.import');
